@@ -7,15 +7,15 @@ export const Route = createFileRoute("/services")({
   component: ServicesPage,
   head: () => ({
     meta: [
-      { title: "Our Services: AI, Product and Engineering by Aplica" },
+      { title: "AI Automation and Consulting Services in Mauritius | Aplica" },
       {
         name: "description",
         content:
-          "Aplica's services: AI agents and automation, product management, software engineering, platform migration, rapid prototyping, training and corporate websites.",
+          "Aplica is an AI consultancy in Mauritius: AI agents and automation, product management, software engineering, platform migration, prototyping and training.",
       },
       {
         property: "og:title",
-        content: "Our Services: AI, Product and Engineering by Aplica",
+        content: "AI Automation and Consulting Services in Mauritius | Aplica",
       },
       {
         property: "og:description",
@@ -200,8 +200,9 @@ function ServicesPage() {
             Everything we can build for you
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-            From a single automation to a full platform migration: our services, the ways we work
-            together and the sectors we know best.
+            Aplica is an AI and software consultancy based in Mauritius, available for projects here
+            and remotely for clients abroad. From a single automation to a full platform migration:
+            our services, the ways we work together and the sectors we know best.
           </p>
         </Reveal>
 
