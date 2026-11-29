@@ -19,3 +19,4 @@
 - [x] Search engines and AI assistants: full canonical and social URLs, the sitemap listed in robots.txt, company and site structured data on every page, a share image, an IndexNow key, and a fuller llms.txt
 - [x] Homepage: search-friendly title and description, a headline that reads cleanly in search snippets, and a visible questions section that matches the FAQ structured data
 - [ ] Off-site: submit the sitemap in Google Search Console and Bing Webmaster Tools, create a Google Business Profile, and list Aplica in consultancy directories
+- [x] Add an "AI in Mauritius" guide page (/ai-mauritius) written for the "AI Mauritius" searches and for AI assistants: dated, sourced milestones, use cases, how to start, a buyer's checklist and FAQ structured data

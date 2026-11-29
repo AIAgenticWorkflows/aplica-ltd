@@ -23,6 +23,7 @@ Ways of working: a client discovery session that maps operations and ends with a
 
 - [Home](https://www.aplica.biz/): Services, industries served, common questions and the experience behind Aplica.
 - [Our Services](https://www.aplica.biz/services): The full service range, ways of working and sectors served.
+- [AI in Mauritius](https://www.aplica.biz/ai-mauritius): A dated, sourced guide to AI in Mauritius in 2026: the National AI Strategy and FAIR Guidelines (April 2026), the 2024 tax incentives for companies specialising in AI (Finance (Miscellaneous Provisions) Act 2024), the Government's AI Marketplace and the Mauritius AI Registry operated by Mauritius Telecom, the MCCI adoption survey (July 2026), the UCL and University of Mauritius partnership, where automation pays back first for Mauritian businesses, and how to choose an AI consultancy in Mauritius.
 - [About](https://www.aplica.biz/about): Company facts, the founder's experience behind the services, a client testimonial and the company's values.
 - [Collaborate](https://www.aplica.biz/collaborate): Contact form, phone, address and LinkedIn.
 

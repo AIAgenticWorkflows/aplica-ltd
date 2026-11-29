@@ -459,6 +459,30 @@ function Index() {
         </div>
       </section>
 
+      {/* The guide to AI in Mauritius */}
+      <section className="px-5 pt-14 md:pt-20">
+        <Reveal className="mx-auto max-w-7xl rounded-3xl border border-border bg-card p-8 md:p-12">
+          <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
+            <div>
+              <span className="eyebrow">AI in Mauritius</span>
+              <h2 className="mt-3 text-2xl font-bold text-deep md:text-3xl">
+                What 2026 changed for AI in Mauritius, and how a business starts
+              </h2>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                The national AI strategy and FAIR guidelines, the 2024 tax incentives for companies
+                specialising in AI, the AI Marketplace and Registry, and the processes where
+                automation pays back first. Every milestone dated and sourced.
+              </p>
+            </div>
+            <div className="flex md:justify-end">
+              <Link to="/ai-mauritius" className="btn-primary">
+                Read the guide
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       {/* Questions and answers, from the same list as the structured data */}
       <section className="px-5 py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">

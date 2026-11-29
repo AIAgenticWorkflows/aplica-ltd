@@ -8,7 +8,11 @@ const nav = [
   { to: "/about", label: "About" },
 ] as const;
 
-const footerNav = [...nav, { to: "/collaborate", label: "Collaborate" }] as const;
+const footerNav = [
+  ...nav,
+  { to: "/ai-mauritius", label: "AI in Mauritius" },
+  { to: "/collaborate", label: "Collaborate" },
+] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);

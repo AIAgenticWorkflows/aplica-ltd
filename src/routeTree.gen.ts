@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AiMauritiusRouteImport } from './routes/ai-mauritius'
 import { Route as CollaborateRouteImport } from './routes/collaborate'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiMauritiusRoute = AiMauritiusRouteImport.update({
+  id: '/ai-mauritius',
+  path: '/ai-mauritius',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollaborateRoute = CollaborateRouteImport.update({
@@ -50,6 +56,7 @@ const WorkRoute = WorkRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-mauritius': typeof AiMauritiusRoute
   '/collaborate': typeof CollaborateRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-mauritius': typeof AiMauritiusRoute
   '/collaborate': typeof CollaborateRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-mauritius': typeof AiMauritiusRoute
   '/collaborate': typeof CollaborateRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -77,16 +86,25 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/ai-mauritius'
     | '/collaborate'
     | '/services'
     | '/sitemap.xml'
     | '/work'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/collaborate' | '/services' | '/sitemap.xml' | '/work'
+  to:
+    | '/'
+    | '/about'
+    | '/ai-mauritius'
+    | '/collaborate'
+    | '/services'
+    | '/sitemap.xml'
+    | '/work'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/ai-mauritius'
     | '/collaborate'
     | '/services'
     | '/sitemap.xml'
@@ -96,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AiMauritiusRoute: typeof AiMauritiusRoute
   CollaborateRoute: typeof CollaborateRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -116,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-mauritius': {
+      id: '/ai-mauritius'
+      path: '/ai-mauritius'
+      fullPath: '/ai-mauritius'
+      preLoaderRoute: typeof AiMauritiusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collaborate': {
@@ -152,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AiMauritiusRoute: AiMauritiusRoute,
   CollaborateRoute: CollaborateRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
