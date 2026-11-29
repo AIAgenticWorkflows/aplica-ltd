@@ -87,6 +87,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Aplica is a technology and AI consultancy in Mauritius, delivering AI agents and automation, product management and custom software built around your needs.",
       },
       { name: "author", content: "Aplica Ltd" },
+      // Ownership proofs for Google Search Console and Bing Webmaster Tools.
+      // Removing either one un-verifies the site there.
+      {
+        name: "google-site-verification",
+        content: "zxoO2E6Y8Nn8qXMw3Flzj6WqgGCK2t7nGM4vNnS9Sog",
+      },
+      { name: "msvalidate.01", content: "33D7EE743429E6E52681132D169FD909" },
       { property: "og:site_name", content: "Aplica" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_GB" },
