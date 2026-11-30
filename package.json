@@ -12,8 +12,8 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "seroval": "1.6.10",
-    "seroval-plugins": "1.6.10"
+    "seroval": "1.6.9",
+    "seroval-plugins": "1.6.9"
   },
   "devDependencies": {}
 }
