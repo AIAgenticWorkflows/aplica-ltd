@@ -19,12 +19,15 @@ export const SOCIAL_IMAGE = {
 };
 
 export const organizationSchema = {
-  "@type": "Organization",
+  // Also typed as a ProfessionalService, the schema.org type for a business
+  // that serves clients, so that areaServed below says where: Mauritius first.
+  "@type": ["Organization", "ProfessionalService"],
   "@id": ORGANIZATION_ID,
   name: "Aplica Ltd",
   alternateName: "Aplica",
   url: siteUrl("/"),
   logo: siteUrl("/images/aplica-logo.png"),
+  image: siteUrl("/images/aplica-social.png"),
   description:
     "Aplica is a technology and AI consultancy based in Mauritius. It delivers AI agents and automation, product management, software engineering, platform migration and rapid prototyping, built around each client's needs.",
   foundingDate: "2015",
@@ -36,6 +39,7 @@ export const organizationSchema = {
     addressLocality: "Coromandel",
     addressCountry: "MU",
   },
+  areaServed: [{ "@type": "Country", name: "Mauritius" }, "Worldwide"],
   knowsAbout: [
     "AI agents and automation",
     "Product management",

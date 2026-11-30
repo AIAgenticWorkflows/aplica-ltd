@@ -216,7 +216,7 @@ function Index() {
           <div className="max-w-3xl">
             <h1>
               <span className="animate-rise eyebrow font-sans">
-                Technology &amp; AI consultancy<span className="sr-only">:</span>
+                Technology &amp; AI consultancy in Mauritius<span className="sr-only">:</span>
               </span>{" "}
               <span className="animate-rise mt-4 block text-5xl font-extrabold leading-[1.08] text-deep md:text-7xl [animation-delay:0.08s]">
                 Engineering{" "}
@@ -235,9 +235,10 @@ function Index() {
               </span>
             </h1>
             <p className="animate-rise mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl [animation-delay:0.18s]">
-              Aplica designs and builds digital solutions tailored to your business. Founded on 20
-              years of hands-on experience across software engineering, product leadership and
-              applied AI, we help you solve problems faster and create new opportunities.
+              Aplica is an AI and software consultancy in Mauritius. We design and build digital
+              solutions tailored to your business, founded on 20 years of hands-on experience across
+              software engineering, product leadership and applied AI, so you solve problems faster
+              and create new opportunities.
             </p>
             <div className="animate-rise mt-8 flex flex-wrap gap-4 [animation-delay:0.28s]">
               <Link to="/services" className="btn-primary">
@@ -457,6 +458,30 @@ function Index() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* The guide to AI in Mauritius */}
+      <section className="px-5 pt-14 md:pt-20">
+        <Reveal className="mx-auto max-w-7xl rounded-3xl border border-border bg-card p-8 md:p-12">
+          <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
+            <div>
+              <span className="eyebrow">AI in Mauritius</span>
+              <h2 className="mt-3 text-2xl font-bold text-deep md:text-3xl">
+                What 2026 changed for AI in Mauritius, and how a business starts
+              </h2>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                The national AI strategy and FAIR guidelines, the 2024 tax incentives for companies
+                specialising in AI, the AI Marketplace and Registry, and the processes where
+                automation pays back first. Every milestone dated and sourced.
+              </p>
+            </div>
+            <div className="flex md:justify-end">
+              <Link to="/ai-mauritius" className="btn-primary">
+                Read the guide
+              </Link>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* Questions and answers, from the same list as the structured data */}
