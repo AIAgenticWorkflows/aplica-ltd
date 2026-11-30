@@ -8,6 +8,17 @@ export const contactSchema = z.object({
   message: z.string().trim().min(10, "Please add a few more details").max(2000),
 });
 
+// Visitors type the form fields, so their text must not be read as markup when
+// it is placed inside the HTML of the notification email.
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function sendNotificationEmail(payload: {
   name: string;
   email: string;
@@ -22,12 +33,12 @@ export async function sendNotificationEmail(payload: {
   const subject = `New Contact Form Submission from ${payload.name}`;
   const htmlContent = `
     <h2>New Contact Form Submission</h2>
-    <p><strong>Name:</strong> ${payload.name}</p>
-    <p><strong>Email:</strong> ${payload.email}</p>
-    <p><strong>Company:</strong> ${payload.company || "N/A"}</p>
+    <p><strong>Name:</strong> ${escapeHtml(payload.name)}</p>
+    <p><strong>Email:</strong> ${escapeHtml(payload.email)}</p>
+    <p><strong>Company:</strong> ${escapeHtml(payload.company || "N/A")}</p>
     <hr />
     <p><strong>Message:</strong></p>
-    <p style="white-space: pre-wrap;">${payload.message}</p>
+    <p style="white-space: pre-wrap;">${escapeHtml(payload.message)}</p>
   `;
   const textContent = `New Contact Form Submission\n\nName: ${payload.name}\nEmail: ${payload.email}\nCompany: ${
     payload.company || "N/A"

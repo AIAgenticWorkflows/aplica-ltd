@@ -88,6 +88,39 @@ describe("sendNotificationEmail", () => {
     expect(capturedBody['reply_to']).toBe("bob@example.com");
   });
 
+  test("escapes visitor text in the HTML of the notification email", async () => {
+    process.env['RESEND_API_KEY'] = "re_test_key_123";
+
+    let capturedBody: Record<string, unknown> = {};
+
+    global.fetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+      capturedBody = JSON.parse(String(init?.body || "{}"));
+      return new Response(JSON.stringify({ id: "email_123" }), { status: 200 });
+    }) as typeof fetch;
+
+    const result = await sendNotificationEmail({
+      name: '<img src=x onerror="alert(1)">',
+      email: "mallory@example.com",
+      company: "Tom & Jerry's <b>Ltd</b>",
+      message: 'Click <a href="https://example.com">here</a> to verify your account.',
+    });
+
+    expect(result.sent).toBe(true);
+
+    const html = String(capturedBody['html']);
+    expect(html).toContain("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;");
+    expect(html).toContain("Tom &amp; Jerry&#39;s &lt;b&gt;Ltd&lt;/b&gt;");
+    expect(html).toContain("&lt;a href=&quot;https://example.com&quot;&gt;here&lt;/a&gt;");
+    expect(html).not.toContain("<img");
+    expect(html).not.toContain("<a href");
+    expect(html).not.toContain("<b>");
+
+    // The plain-text part of the email keeps the visitor's text exactly as typed.
+    expect(String(capturedBody['text'])).toContain(
+      'Click <a href="https://example.com">here</a> to verify your account.',
+    );
+  });
+
   test("handles failure response from Resend API (e.g., onboarding domain error)", async () => {
     process.env['RESEND_API_KEY'] = "re_test_key_123";
 
