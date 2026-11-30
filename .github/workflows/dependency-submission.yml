@@ -1,0 +1,40 @@
+name: Submit installed dependencies
+
+# GitHub reads package.json but not bun.lock, so on its own it only knows the
+# packages this project names, not the versions that are installed. This sends
+# the full list from bun.lock to GitHub's dependency graph whenever it changes,
+# so Dependabot alerts cover every installed package.
+
+on:
+  push:
+    paths:
+      - bun.lock
+      - package.json
+      - .github/workflows/dependency-submission.yml
+      - .github/scripts/submit-bun-lock.mjs
+  workflow_dispatch:
+
+# The dependency submission API needs write access to repository contents.
+# The job itself only reads the repository.
+permissions:
+  contents: write
+
+concurrency:
+  group: dependency-submission-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    name: Submit bun.lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Send the locked versions to GitHub
+        run: node .github/scripts/submit-bun-lock.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
