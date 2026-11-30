@@ -12,21 +12,19 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "@isaacs/nonrecursive-glob-match": "1.1.0",
-    "@typescript-eslint/eslint-plugin": "8.73.0",
-    "@typescript-eslint/parser": "8.73.0",
-    "@typescript-eslint/project-service": "8.73.0",
-    "@typescript-eslint/scope-manager": "8.73.0",
-    "@typescript-eslint/tsconfig-utils": "8.73.0",
-    "@typescript-eslint/type-utils": "8.73.0",
-    "@typescript-eslint/types": "8.73.0",
-    "@typescript-eslint/typescript-estree": "8.73.0",
-    "@typescript-eslint/utils": "8.73.0",
-    "@typescript-eslint/visitor-keys": "8.73.0",
-    "balanced-match": "4.0.4",
-    "brace-expansion": "5.0.13",
-    "minimatch": "11.0.9",
-    "typescript-eslint": "8.73.0"
+    "@isaacs/nonrecursive-glob-match": "1.0.3",
+    "@typescript-eslint/eslint-plugin": "8.74.0",
+    "@typescript-eslint/parser": "8.74.0",
+    "@typescript-eslint/project-service": "8.74.0",
+    "@typescript-eslint/scope-manager": "8.74.0",
+    "@typescript-eslint/tsconfig-utils": "8.74.0",
+    "@typescript-eslint/type-utils": "8.74.0",
+    "@typescript-eslint/types": "8.74.0",
+    "@typescript-eslint/typescript-estree": "8.74.0",
+    "@typescript-eslint/utils": "8.74.0",
+    "@typescript-eslint/visitor-keys": "8.74.0",
+    "minimatch": "11.0.8",
+    "typescript-eslint": "8.74.0"
   },
   "devDependencies": {}
 }
